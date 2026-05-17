@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Budget Estimator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ===== AUTH PAGE ===== -->
+  <div id="page-auth" class="page active">
+    <div class="auth-container">
+      <div class="auth-brand">
+        <span class="brand-icon">✈️</span>
+        <h1>Smart Budget Estimator</h1>
+        <p>Plan your trips. Know your costs.</p>
+      </div>
+      <div class="auth-card">
+        <div class="tab-bar">
+          <button class="tab-btn active" data-tab="login">Login</button>
+          <button class="tab-btn" data-tab="signup">Sign Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </div>
+          <div id="login-error" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Login</button>
+        </form>
+
+        <!-- Signup Form -->
+        <form id="signup-form" class="auth-form">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="signup-name" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="signup-email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="signup-password" placeholder="••••••••" required />
+          </div>
+          <div id="signup-error" class="form-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD PAGE ===== -->
+  <div id="page-dashboard" class="page">
+    <nav class="navbar">
+      <div class="nav-brand">✈️ SmartBudget</div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="plan">Plan Trip</button>
+        <button class="nav-btn" data-page="trips">My Trips</button>
+      </div>
+      <div class="nav-user">
+        <span id="nav-username"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn">Logout</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-text">
+          <h2>Welcome back, <span id="hero-username"></span>! 👋</h2>
+          <p>Ready to plan your next adventure? Let's estimate your budget.</p>
+        </div>
+        <button class="btn btn-primary btn-lg" id="hero-plan-btn">Plan a Trip</button>
+      </section>
+
+      <!-- Stats -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🗺️</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-trips">0</span>
+            <span class="stat-label">Total Trips</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏙️</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-cities">0</span>
+            <span class="stat-label">Cities Visited</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-info">
+            <span class="stat-value" id="stat-spent">₹0</span>
+            <span class="stat-label">Total Spent</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Actions -->
+      <section class="quick-actions">
+        <h3>Quick Actions</h3>
+        <div class="action-cards">
+          <div class="action-card" id="qa-plan">
+            <span class="action-icon">🗺️</span>
+            <span>Plan New Trip</span>
+          </div>
+          <div class="action-card" id="qa-trips">
+            <span class="action-icon">📋</span>
+            <span>View My Trips</span>
+          </div>
+          <div class="action-card" id="qa-budget">
+            <span class="action-icon">📊</span>
+            <span>Budget Tips</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Trips -->
+      <section class="recent-trips">
+        <h3>Recent Trips</h3>
+        <div id="recent-trips-list">
+          <div class="empty-state">
+            <span>🌍</span>
+            <p>No trips yet. Start planning!</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== PLAN TRIP PAGE ===== -->
+  <div id="page-plan" class="page">
+    <nav class="navbar">
+      <div class="nav-brand">✈️ SmartBudget</div>
+      <div class="nav-links">
+        <button class="nav-btn" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn active" data-page="plan">Plan Trip</button>
+        <button class="nav-btn" data-page="trips">My Trips</button>
+      </div>
+      <div class="nav-user">
+        <span id="nav-username-plan"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn-plan">Logout</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h2>Plan Your Trip</h2>
+        <p>Fill in the details and we'll estimate your budget</p>
+      </div>
+
+      <form id="plan-form" class="plan-form card">
+        <div class="form-row">
+          <div class="form-group">
+            <label>📍 Destination City</label>
+            <input type="text" id="destination" placeholder="e.g. Goa, Mumbai, Delhi" required />
+          </div>
+          <div class="form-group">
+            <label>📅 Number of Days</label>
+            <input type="number" id="days" min="1" max="30" placeholder="e.g. 5" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>👥 Number of People</label>
+            <input type="number" id="people" min="1" max="20" placeholder="e.g. 2" required />
+          </div>
+          <div class="form-group">
+            <label>💰 Budget Level</label>
+            <select id="budget-level" required>
+              <option value="">Select budget</option>
+              <option value="budget">🟢 Budget (Economy)</option>
+              <option value="mid">🟡 Mid-Range</option>
+              <option value="luxury">🔴 Luxury</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>🚌 Transport Mode</label>
+          <div class="transport-grid">
+            <label class="transport-option">
+              <input type="radio" name="transport" value="bus" required />
+              <div class="transport-card">
+                <span class="t-icon">🚌</span>
+                <span class="t-name">Bus</span>
+                <span class="t-desc">Economy</span>
+              </div>
+            </label>
+            <label class="transport-option">
+              <input type="radio" name="transport" value="train" />
+              <div class="transport-card">
+                <span class="t-icon">🚆</span>
+                <span class="t-name">Train</span>
+                <span class="t-desc">Comfortable</span>
+              </div>
+            </label>
+            <label class="transport-option">
+              <input type="radio" name="transport" value="flight" />
+              <div class="transport-card">
+                <span class="t-icon">✈️</span>
+                <span class="t-name">Flight</span>
+                <span class="t-desc">Fastest</span>
+              </div>
+            </label>
+            <label class="transport-option">
+              <input type="radio" name="transport" value="car" />
+              <div class="transport-card">
+                <span class="t-icon">🚗</span>
+                <span class="t-name">Car</span>
+                <span class="t-desc">Flexible</span>
+              </div>
+            </label>
+            <label class="transport-option">
+              <input type="radio" name="transport" value="bike" />
+              <div class="transport-card">
+                <span class="t-icon">🏍️</span>
+                <span class="t-name">Bike</span>
+                <span class="t-desc">Adventure</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div id="plan-error" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Estimate Budget →</button>
+      </form>
+    </main>
+  </div>
+
+  <!-- ===== RESULTS PAGE ===== -->
+  <div id="page-results" class="page">
+    <nav class="navbar">
+      <div class="nav-brand">✈️ SmartBudget</div>
+      <div class="nav-links">
+        <button class="nav-btn" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="plan">Plan Trip</button>
+        <button class="nav-btn" data-page="trips">My Trips</button>
+      </div>
+      <div class="nav-user">
+        <span id="nav-username-results"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn-results">Logout</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="results-header">
+        <div>
+          <h2>Trip Estimate</h2>
+          <p id="results-subtitle"></p>
+        </div>
+        <button class="btn btn-outline" id="plan-another-btn">Plan Another Trip</button>
+      </div>
+
+      <!-- Summary Banner -->
+      <div class="summary-banner card">
+        <div class="summary-item">
+          <span class="summary-label">Destination</span>
+          <span class="summary-value" id="res-destination"></span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Duration</span>
+          <span class="summary-value" id="res-days"></span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">People</span>
+          <span class="summary-value" id="res-people"></span>
+        </div>
+        <div class="summary-item">
+          <span class="summary-label">Transport</span>
+          <span class="summary-value" id="res-transport"></span>
+        </div>
+        <div class="summary-item highlight">
+          <span class="summary-label">Total Estimate</span>
+          <span class="summary-value" id="res-total"></span>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <!-- Hotels -->
+        <section class="results-section card">
+          <h3>🏨 Recommended Hotels</h3>
+          <div id="hotels-list"></div>
+        </section>
+
+        <!-- Restaurants -->
+        <section class="results-section card">
+          <h3>🍽️ Recommended Restaurants</h3>
+          <div id="restaurants-list"></div>
+        </section>
+      </div>
+
+      <!-- Cost Breakdown -->
+      <section class="card cost-breakdown">
+        <h3>💰 Full Cost Breakdown</h3>
+        <div id="cost-breakdown-list"></div>
+        <div class="cost-total">
+          <span>Grand Total (All People)</span>
+          <span id="cost-grand-total"></span>
+        </div>
+      </section>
+
+      <div class="results-actions">
+        <button class="btn btn-outline" id="plan-another-btn2">← Plan Another Trip</button>
+        <button class="btn btn-primary btn-lg" id="confirm-book-btn">Confirm & Book Trip ✓</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== MY TRIPS PAGE ===== -->
+  <div id="page-trips" class="page">
+    <nav class="navbar">
+      <div class="nav-brand">✈️ SmartBudget</div>
+      <div class="nav-links">
+        <button class="nav-btn" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="plan">Plan Trip</button>
+        <button class="nav-btn active" data-page="trips">My Trips</button>
+      </div>
+      <div class="nav-user">
+        <span id="nav-username-trips"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn-trips">Logout</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="page-header">
+        <h2>My Trips</h2>
+        <button class="btn btn-primary" id="trips-plan-btn">+ Plan New Trip</button>
+      </div>
+      <div id="trips-list">
+        <div class="empty-state">
+          <span>🌍</span>
+          <p>No trips booked yet. Start planning!</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Login Required Modal -->
+  <div id="modal-login-required" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">🔒</div>
+      <h3>Login Required</h3>
+      <p>You need to be logged in to access this feature.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modal-login-go">Go to Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Booking Modal -->
+  <div id="modal-confirm-booking" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">✅</div>
+      <h3>Confirm Booking</h3>
+      <p id="modal-confirm-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modal-confirm-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm-ok">Yes, Book It!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cancel Booking Modal -->
+  <div id="modal-cancel-booking" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">⚠️</div>
+      <h3>Cancel Trip?</h3>
+      <p id="modal-cancel-text"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modal-cancel-no">Keep Trip</button>
+        <button class="btn btn-danger" id="modal-cancel-yes">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plan Another Trip Modal -->
+  <div id="modal-plan-another" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">🗺️</div>
+      <h3>Plan Another Trip?</h3>
+      <p>This will clear your current results. Are you sure?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modal-plan-no">Stay Here</button>
+        <button class="btn btn-primary" id="modal-plan-yes">Yes, Plan New</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Confirmation Modal -->
+  <div id="modal-logout" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">👋</div>
+      <h3>Logout?</h3>
+      <p>Are you sure you want to logout?</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" id="modal-logout-no">Stay</button>
+        <button class="btn btn-danger" id="modal-logout-yes">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget Tips Modal -->
+  <div id="modal-budget-tips" class="modal-overlay hidden">
+    <div class="modal modal-wide">
+      <div class="modal-icon">📊</div>
+      <h3>Budget Tips</h3>
+      <ul class="tips-list">
+        <li>🚌 <strong>Bus travel</strong> is the most economical — great for short distances.</li>
+        <li>🚆 <strong>Train travel</strong> balances comfort and cost for medium distances.</li>
+        <li>✈️ <strong>Flights</strong> save time but cost more — book early for deals.</li>
+        <li>🚗 <strong>Car rentals</strong> are flexible for groups of 4+.</li>
+        <li>🏍️ <strong>Bike trips</strong> are cheapest and most adventurous for solo travelers.</li>
+        <li>🏨 Book hotels in advance for up to 30% savings.</li>
+        <li>🍽️ Eat at local restaurants to save on food costs.</li>
+        <li>📅 Travel on weekdays for lower prices.</li>
+      </ul>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="modal-tips-close">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
